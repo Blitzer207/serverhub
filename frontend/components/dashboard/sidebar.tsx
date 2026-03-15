@@ -23,17 +23,14 @@ const globalNavItems = [
   { label: "Dashboard", icon: LayoutDashboard, href: "/" },
   { label: "Servers", icon: Server, href: "/servers" },
   { label: "Terminal", icon: Terminal, href: "/terminal" },
+  { label: "Files", icon: FolderOpen, href: "/files" },
+  { label: "Nginx", icon: Globe, href: "/nginx" },
   { label: "Processes", icon: Activity, href: "/processes" },
   { label: "Logs", icon: FileText, href: "/logs" },
   { label: "Docker", icon: Container, href: "/docker" },
   { label: "Scripts", icon: Code, href: "/scripts" },
   { label: "Audit Log", icon: ClipboardList, href: "/audit" },
   { label: "Settings", icon: Settings, href: "/settings" },
-]
-
-const serverNavItems = [
-  { label: "Files", icon: FolderOpen, subpath: "files" },
-  { label: "Nginx", icon: Globe, subpath: "nginx" },
 ]
 
 interface SidebarProps {
@@ -43,20 +40,6 @@ interface SidebarProps {
 
 export function Sidebar({ collapsed = false, onToggle }: SidebarProps) {
   const pathname = usePathname()
-
-  // 从路径中提取 server id，如 /servers/prod-web-01/files -> prod-web-01
-  const serverIdMatch = pathname.match(/^\/servers\/([^/]+)/)
-  const serverId = serverIdMatch?.[1]
-
-  const allNavItems = [
-    ...globalNavItems.slice(0, 3), // Dashboard, Servers, Terminal
-    ...(serverId ? serverNavItems.map(item => ({
-      label: item.label,
-      icon: item.icon,
-      href: `/servers/${serverId}/${item.subpath}`,
-    })) : []),
-    ...globalNavItems.slice(3), // Processes, Logs, Docker, Scripts, Audit Log, Settings
-  ]
 
   return (
     <aside
@@ -79,7 +62,7 @@ export function Sidebar({ collapsed = false, onToggle }: SidebarProps) {
 
       {/* Navigation */}
       <nav className="flex-1 space-y-1 px-2 py-4">
-        {allNavItems.map((item) => {
+        {globalNavItems.map((item) => {
           const Icon = item.icon
           const isActive = item.href === "/"
             ? pathname === "/"
